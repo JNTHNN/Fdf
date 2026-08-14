@@ -12,15 +12,7 @@
 
 #include "libft.h"
 
-static long long int	ft_secure(long long int resu, long long int temp, \
-int sign)
-{
-	if (temp > resu && sign == -1)
-		return (0);
-	else if (temp > resu && sign == 1)
-		return (-1);
-	return (resu);
-}
+
 
 static int	ft_sign(char c)
 {
@@ -36,7 +28,6 @@ int	ft_atoi(const char *str)
 {
 	long			i;
 	long long int	resu;
-	long long int	temp;
 	int				sign;
 
 	i = 0;
@@ -48,9 +39,7 @@ int	ft_atoi(const char *str)
 		sign = ft_sign(str[i++]);
 	while (str[i] >= '0' && str[i] <= '9')
 	{
-		temp = resu;
 		resu = resu * 10 + (str[i++] - '0');
-		ft_secure(resu, temp, sign);
 	}
 	return (resu * sign);
 }

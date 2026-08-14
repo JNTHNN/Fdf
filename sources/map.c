@@ -17,6 +17,8 @@ static int	ft_datacounter(const char *str, char c)
 	int	i;
 	int	data;
 
+	if (!str)
+		return (0);
 	data = 0;
 	i = 0;
 	while (str[i])
@@ -41,7 +43,7 @@ int	get_x_axis(char *file)
 	fd = open(file, O_RDONLY);
 	if (fd == -1)
 		return (0);
-	while (fd)
+	while (1)
 	{
 		line = get_next_line(fd);
 		if (!line)
@@ -103,7 +105,7 @@ void	map_init(t_fdf *fdf, char *file, int fd)
 {
 	fdf->x_axis = get_x_axis(file);
 	fdf->y_axis = get_y_axis(file);
-	fdf->map = malloc(sizeof(int **) * fdf->x_axis + 1);
+	fdf->map = malloc(sizeof(int *) * fdf->x_axis);
 	if (!(fdf->map))
 		ft_error(fdf, 2);
 	fdf->move_x = (HEIGHT / 5);

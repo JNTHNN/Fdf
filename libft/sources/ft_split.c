@@ -89,11 +89,13 @@ char	**ft_split(char const *s, char c)
 	int		i;
 	int		j;
 
+	if (!s)
+		return (NULL);
 	i = -1;
 	j = 0;
 	word_count = ft_count_words(s, c);
 	split = (char **)malloc(sizeof(char *) * (word_count + 1));
-	if (split == NULL || !s)
+	if (split == NULL)
 		return (NULL);
 	while (++i < word_count)
 	{
